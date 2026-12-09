@@ -17,6 +17,7 @@ type StoryBase = {
 
 export type PublishedStory = StoryBase & {
   status: 'published';
+  links?: { label: string; href: string }[];
   atAGlance: GlanceItem[];
   context: string[];
   problem: Section;
@@ -36,6 +37,104 @@ export type Story = PublishedStory | PlannedStory;
 
 /** Order here is the order the cards appear on /work. */
 export const stories: Story[] = [
+  {
+    slug: 'a11y-road',
+    status: 'published',
+    title: 'A11y Road',
+    organization: 'Independent project',
+    role: 'Project lead',
+    period: '2026',
+    summary:
+      'I built an open-source learning site that shows product teams how to turn accessibility requirements into design decisions, working interfaces, and tests. In a fictional clinic, learners can compare two versions of the same booking flow and see how each handles accessibility.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'MDX', 'Playwright', 'Vitest'],
+    links: [
+      { label: 'Explore A11y Road', href: 'https://a11y-road.vercel.app' },
+      {
+        label: 'Try the booking challenge',
+        href: 'https://a11y-road.vercel.app/challenges/booking',
+      },
+      {
+        label: 'View the A11y Road source on GitHub',
+        href: 'https://github.com/lsr-explore/a11y-road',
+      },
+    ],
+    atAGlance: [
+      {
+        label: 'Audience',
+        value: 'Product teams learning to build and test accessible experiences',
+      },
+      {
+        label: 'Project',
+        value: 'Open-source accessibility playbook, interactive demo, and challenges',
+      },
+      { label: 'Accessibility target', value: 'WCAG 2.2 Level AA' },
+    ],
+    context: [
+      'A11y Road follows accessibility work from research through monitoring. The Playbook explains where accessibility decisions come up, and the fictional Maple Valley Health site gives learners a place to see those decisions play out in a realistic task.',
+    ],
+    problem: {
+      intro:
+        'A success criterion can describe an accessibility requirement without showing how it affects someone trying to complete a task. I wanted learners to connect the guideline to what they could observe in an interface and verify with a test.',
+      items: [
+        'Show how a barrier affects a complete task, including error recovery',
+        'Give learners a repeatable way to compare behavior with a keyboard or assistive technology',
+        'Connect each example to the relevant WCAG 2.2 criteria and testing guidance',
+      ],
+    },
+    responsibility: {
+      intro:
+        'I directed the project and reviewed AI-assisted work across the learning site and demo.',
+      items: [
+        'Structured the Playbook around the product development workflow',
+        'Carried a single appointment-booking task through the Playbook, demo, and challenge',
+        'Defined the behavior that tests check in Broken and Accessible modes',
+      ],
+    },
+    decisions: [
+      {
+        title: 'Use the same task in both modes',
+        paragraphs: [
+          'Both modes show an error when a learner tries to continue without choosing a visit date. In Accessible mode, focus moves to the date field and the error is associated with it so assistive technology can convey what needs fixing.',
+        ],
+      },
+      {
+        title: 'Connect each example to a criterion and a check',
+        paragraphs: [
+          'The demo issue registry connects examples to the corresponding WCAG criteria. The criteria map gives learners another way to find examples, and the challenge instructions explain how to reproduce and evaluate the behavior.',
+        ],
+      },
+    ],
+    workflow: {
+      intro:
+        'The appointment-booking task connects the learning materials to the implementation and its tests.',
+      stagesLabel: 'Booking exercise',
+      stages: [
+        'Read the Playbook to see where the team can specify validation and recovery behavior.',
+        'Open the booking challenge in Broken mode and continue without choosing a visit date.',
+        'Switch to Accessible mode and repeat the task. Compare where focus lands and how the field exposes the error.',
+        'Review the related WCAG criteria and the Playwright checks for both modes.',
+      ],
+    },
+    quality: {
+      intro:
+        'The two modes have distinct expected behaviors. Playwright checks focus placement and whether the date field exposes the error in each mode.',
+      items: [
+        'Vitest covers the application and shared accessibility libraries',
+        'CI runs Playwright in Chromium and includes axe scans of primary routes',
+        'Generated reports map tests to application flows and measure theme token contrast',
+      ],
+    },
+    collaboration: [
+      'I directed the project and reviewed AI-assisted contributions. The A11y Road About page describes where I used AI, and the repository gives contributors a way to report barriers in either demo mode.',
+    ],
+    outcome: [
+      'The public site brings together a workflow tutorial, an interactive clinic demo, and a WCAG 2.2 criteria map. The booking challenge gives readers a short task they can try directly in the browser.',
+    ],
+    learned: [
+      'Carrying one task through the Playbook, demo, and challenge made it easier to show how a requirement changes the design, the implementation, and the test. Error recovery was especially concrete because readers could observe what happened at the same point in both flows.',
+    ],
+    related: [],
+  },
   {
     slug: 'walmart-payments',
     status: 'published',
