@@ -48,10 +48,10 @@ export const stories: Story[] = [
       'I built an open-source learning site that shows product teams how to turn accessibility requirements into design decisions, working interfaces, and tests. In a fictional clinic, learners can compare two versions of the same booking flow and see how each handles accessibility.',
     technologies: ['Next.js', 'React', 'TypeScript', 'MDX', 'Playwright', 'Vitest'],
     links: [
-      { label: 'Explore A11y Road', href: 'https://a11y-road.vercel.app' },
+      { label: 'Explore A11y Road', href: 'https://a11yroad.org' },
       {
         label: 'Try the booking challenge',
-        href: 'https://a11y-road.vercel.app/challenges/booking',
+        href: 'https://a11yroad.org/challenges/booking',
       },
       {
         label: 'View the A11y Road source on GitHub',
