@@ -59,6 +59,17 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           {story.organization} &middot; {story.role} &middot; {story.period}
         </p>
         <p className="mt-6 text-lg text-foreground">{story.summary}</p>
+        {story.links && (
+          <ul className="mt-4 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
+            {story.links.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} className="font-medium text-primary underline underline-offset-4">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <ul className="mt-6 flex list-none flex-wrap gap-1.5 p-0">
           {story.technologies.map((tech) => (
             <li key={tech}>
